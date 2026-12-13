@@ -7,7 +7,7 @@ const TEL_DISPLAY = "00-0000-0000";
 const TEL_LINK = "tel:0000000000";
 const LINE_ID = "@rebody-xxxx";
 const LINE_URL = "https://line.me/R/ti/p/@rebody-xxxx";
-const ADDRESS = "〒000-0000 東京都みなと丘区みなと丘1-2-3 みなと丘ビル3F";
+const ADDRESS = "〒000-0000 〇〇みなと丘区みなと丘1-2-3 みなと丘ビル3F";
 
 const NAV_ITEMS = [
   { href: "#reasons", label: "Re:Bodyが選ばれる理由" },
