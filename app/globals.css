@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Re:Body カラーパレット */
+  --color-cream: #fbf7f3;
+  --color-beige: #f2e8df;
+  --color-pink: #e3b8b0;
+  --color-rose: #b9665c; /* 申し込みボタン専用 */
+  --color-rose-dark: #a2564d;
+  --color-ink: #5a4641;
+  --color-line: #06c755;
+
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-heading: var(--font-zen-maru), var(--font-noto-sans-jp), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* 固定ヘッダーに見出しが隠れないようにする */
+/* スマホはヘッダー＋横スクロールメニューの2段、PC（lg以上）は1段 */
+section[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+@media (min-width: 64rem) {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
