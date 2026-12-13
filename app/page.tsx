@@ -101,25 +101,43 @@ const FAQS = [
 
 /** 申し込みボタン（押すとセクション7へスクロール） */
 function ApplyButton({
-  size = "md",
+  size = "lg",
+  lead,
   className = "",
 }: {
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "lg";
+  /** ボタンの上に添える一言（例：無料カウンセリング付き） */
+  lead?: string;
   className?: string;
 }) {
   const sizes = {
-    sm: "px-5 py-2 text-sm",
-    md: "px-8 py-3.5 text-base",
-    lg: "px-10 py-4 text-lg",
+    // ヘッダー用：スマホでも押しやすく、PCでは一回り大きく
+    sm: "gap-1.5 px-5 py-2.5 text-sm md:px-7 md:py-3 md:text-base",
+    // 本文用：スマホでは横幅いっぱい、PCでは大きなピル型
+    lg: "w-full max-w-sm gap-3 px-10 py-5 text-xl md:w-auto md:max-w-none md:px-14 md:py-6 md:text-2xl",
   };
-  return (
+  const button = (
     <a
       href="#apply"
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-rose font-bold text-white shadow-md shadow-rose/25 transition hover:bg-rose-dark hover:shadow-lg ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full bg-rose font-heading font-bold tracking-wide text-white shadow-xl shadow-rose/40 ring-4 ring-white/70 transition hover:bg-rose-dark hover:shadow-2xl motion-safe:hover:-translate-y-0.5 ${sizes[size]} ${className}`}
     >
       体験を申し込む
-      <span aria-hidden>›</span>
+      <span
+        aria-hidden
+        className={`flex items-center justify-center rounded-full bg-white text-rose ${
+          size === "lg" ? "h-8 w-8 text-lg md:h-9 md:w-9" : "h-5 w-5 text-xs"
+        }`}
+      >
+        ›
+      </span>
     </a>
+  );
+  if (!lead) return button;
+  return (
+    <div className="flex w-full flex-col items-center gap-2 md:w-auto">
+      <p className="font-heading text-sm font-bold text-rose md:text-base">＼ {lead} ／</p>
+      {button}
+    </div>
   );
 }
 
@@ -212,9 +230,9 @@ export default function Home() {
                 <br className="hidden md:block" />
                 そんな方こそ大歓迎です。がんばりすぎなくて大丈夫ですよ。
               </p>
-              <div className="mt-8 flex flex-col items-center gap-3 md:items-start">
-                <ApplyButton size="lg" />
-                <p className="text-sm text-ink/70">無料カウンセリング付き体験 3,300円</p>
+              <div className="mt-10 flex flex-col items-center gap-3 md:items-start">
+                <ApplyButton lead="無料カウンセリング付き" />
+                <p className="text-sm text-ink/70">体験トレーニング 3,300円</p>
               </div>
             </div>
             <Placeholder label="メインビジュアル（仮画像）" className="aspect-[4/3] w-full" />
@@ -273,8 +291,8 @@ export default function Home() {
             <p className="mt-6 text-center text-xs text-ink/70">
               ※入会金22,000円。体験当日にご入会いただくと入会金は無料になります。
             </p>
-            <div className="mt-10 text-center">
-              <ApplyButton size="lg" />
+            <div className="mt-12 flex justify-center">
+              <ApplyButton lead="体験当日のご入会で入会金0円" />
             </div>
           </div>
         </section>
@@ -335,19 +353,19 @@ export default function Home() {
             <p className="mx-auto mt-6 inline-block rounded-full bg-white px-6 py-2 font-bold text-rose">
               体験当日のご入会で入会金 0円
             </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 md:flex-row">
+            <div className="mt-10 flex flex-col items-center justify-center gap-5 md:flex-row">
               <a
                 href={LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-full bg-line px-8 py-4 text-lg font-bold text-white shadow-md transition hover:opacity-90"
+                className="inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-full bg-line px-8 py-5 font-heading text-xl font-bold text-white shadow-xl shadow-line/30 ring-4 ring-white/70 transition hover:opacity-90 motion-safe:hover:-translate-y-0.5 md:py-6"
               >
-                <LineIcon className="h-6 w-6" />
+                <LineIcon className="h-7 w-7" />
                 LINEで予約する
               </a>
               <a
                 href={TEL_LINK}
-                className="inline-flex w-full max-w-xs items-center justify-center gap-2 rounded-full bg-rose px-8 py-4 text-lg font-bold text-white shadow-md shadow-rose/25 transition hover:bg-rose-dark"
+                className="inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-full bg-rose px-8 py-5 font-heading text-xl font-bold text-white shadow-xl shadow-rose/40 ring-4 ring-white/70 transition hover:bg-rose-dark motion-safe:hover:-translate-y-0.5 md:py-6"
               >
                 <span aria-hidden>📞</span>
                 電話で予約する
@@ -401,13 +419,15 @@ export default function Home() {
         <p className="mt-8 text-xs text-cream/50">© Re:Body All Rights Reserved.</p>
       </footer>
 
-      {/* 追従する小さな予約ボタン */}
+      {/* 追従する予約ボタン（スマホは縦書きの細いボタン、PCは横長のボタン） */}
       <a
         href="#apply"
-        className="fixed right-4 bottom-5 z-50 flex items-center gap-1 rounded-full bg-rose px-5 py-3 text-sm font-bold text-white shadow-lg shadow-rose/30 transition hover:bg-rose-dark md:right-6 md:bottom-8"
+        className="fixed right-3 bottom-5 z-50 flex items-center gap-2 rounded-full bg-rose px-3 py-5 font-heading text-base font-bold tracking-widest text-white shadow-xl shadow-rose/40 ring-4 ring-white/80 transition [writing-mode:vertical-rl] hover:bg-rose-dark motion-safe:hover:-translate-y-0.5 md:right-8 md:bottom-8 md:px-8 md:py-4 md:text-lg md:tracking-normal md:[writing-mode:horizontal-tb]"
       >
-        体験予約
-        <span aria-hidden>›</span>
+        体験を申し込む
+        <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-sm text-rose">
+          ›
+        </span>
       </a>
     </>
   );
