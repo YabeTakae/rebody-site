@@ -3,8 +3,8 @@ import FloatingApplyButton from "./ui/floating-apply-button";
 // ==============================
 // 仮の連絡先情報（確定したらここだけ差し替える）
 // ==============================
-const TEL_DISPLAY = "03-0000-0000";
-const TEL_LINK = "tel:0300000000";
+const TEL_DISPLAY = "00-0000-0000";
+const TEL_LINK = "tel:0000000000";
 const LINE_ID = "@rebody-xxxx";
 const LINE_URL = "https://line.me/R/ti/p/@rebody-xxxx";
 const ADDRESS = "〒000-0000 東京都みなと丘区みなと丘1-2-3 みなと丘ビル3F";
