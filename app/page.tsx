@@ -1,3 +1,5 @@
+import FloatingApplyButton from "./ui/floating-apply-button";
+
 // ==============================
 // 仮の連絡先情報（確定したらここだけ差し替える）
 // ==============================
@@ -211,7 +213,7 @@ export default function Home() {
 
       <main id="top" className="flex-1">
         {/* ② ファーストビュー */}
-        <section className="bg-gradient-to-b from-beige to-cream">
+        <section id="hero" className="bg-gradient-to-b from-beige to-cream">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
             <div className="text-center md:text-left">
               <p className="inline-block rounded-full bg-white/70 px-4 py-1 text-sm">
@@ -419,16 +421,8 @@ export default function Home() {
         <p className="mt-8 text-xs text-cream/50">© Re:Body All Rights Reserved.</p>
       </footer>
 
-      {/* 追従する予約ボタン（スマホは縦書きの細いボタン、PCは横長のボタン） */}
-      <a
-        href="#apply"
-        className="fixed right-3 bottom-5 z-50 flex items-center gap-2 rounded-full bg-rose px-3 py-5 font-heading text-base font-bold tracking-widest text-white shadow-xl shadow-rose/40 ring-4 ring-white/80 transition [writing-mode:vertical-rl] hover:bg-rose-dark motion-safe:hover:-translate-y-0.5 md:right-8 md:bottom-8 md:px-8 md:py-4 md:text-lg md:tracking-normal md:[writing-mode:horizontal-tb]"
-      >
-        体験を申し込む
-        <span aria-hidden className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-sm text-rose">
-          ›
-        </span>
-      </a>
+      {/* 追従する予約ボタン（ファーストビューが見えている間は隠す） */}
+      <FloatingApplyButton heroId="hero" />
     </>
   );
 }
